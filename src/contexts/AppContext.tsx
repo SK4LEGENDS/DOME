@@ -3,6 +3,17 @@ import { DataCenter, TimeRange, UserSettings, Notification } from '../types';
 import { mockDataCenters, mockNotifications, mockDefaultSettings } from '../data/mockData';
 import { settingsService } from '../services/apiServices';
 
+export interface LiveTelemetry {
+  timestamp: string;
+  totalPowerKw: number;
+  coolingPowerKw: number;
+  itLoadKw: number;
+  pue: number;
+  averageTemperatureC: number;
+  activeAnomalies: number;
+  liveRacks?: { id: string; temperatureC: number }[];
+}
+
 interface AppContextType {
   dataCenters: DataCenter[];
   selectedDc: DataCenter;
@@ -20,6 +31,7 @@ interface AppContextType {
   markAllNotificationsRead: () => void;
   lastSyncTime: string;
   refreshDataSync: () => void;
+  liveTelemetry: LiveTelemetry | null;
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
@@ -34,6 +46,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [theme, setTheme] = useState<'dark' | 'light'>(userSettings.theme || 'dark');
   const [notifications, setNotifications] = useState<Notification[]>(mockNotifications);
   const [lastSyncTime, setLastSyncTime] = useState<string>('Just now');
+  const [liveTelemetry, setLiveTelemetry] = useState<LiveTelemetry | null>(null);
+
+  useEffect(() => {
+    // WebSocket Connection for Live Telemetry
+    if (!selectedDc || selectedDc.id === 'dc-01' && selectedDc.name === 'Loading...') return;
+    
+    const wsUrl = `ws://localhost:8000/api/v1/ws/telemetry?dc_id=${selectedDc.id}`;
+    const ws = new WebSocket(wsUrl);
+    
+    ws.onmessage = (event) => {
+      try {
+        const data = JSON.parse(event.data);
+        setLiveTelemetry(data);
+      } catch (e) {
+        console.error("Failed to parse websocket data", e);
+      }
+    };
+    
+    ws.onerror = (error) => console.error("WebSocket Error:", error);
+    
+    return () => {
+      ws.close();
+    };
+  }, [selectedDc.id]);
 
   useEffect(() => {
     // Fetch real data centers on mount
@@ -112,6 +148,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         markAllNotificationsRead,
         lastSyncTime,
         refreshDataSync,
+        liveTelemetry,
       }}
     >
       {children}

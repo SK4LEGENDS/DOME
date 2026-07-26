@@ -395,6 +395,11 @@ export const predictionService = {
     return data || mockLiveEnergyData;
   },
 
+  getPowerForecast: async (dcId: string = 'dc-01'): Promise<any[]> => {
+    const data = await fetchApiOrSql(`/predictions/forecast?dc_id=${dcId}`, async () => []);
+    return data || [];
+  },
+
   getPredictionExplanation: async (predictionId: string): Promise<PredictionExplanation> => {
     const data = await fetchApiOrSql(`/predictions/${predictionId}/explanation`, async () => ({
       predictionId,

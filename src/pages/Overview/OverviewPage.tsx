@@ -37,7 +37,7 @@ import { TimeRangeSelector } from '../../components/common/TimeRangeSelector';
 
 export const OverviewPage: React.FC = () => {
   const navigate = useNavigate();
-  const { selectedDc, selectedTimeRange, setSelectedTimeRange, theme } = useApp();
+  const { selectedDc, selectedTimeRange, setSelectedTimeRange, theme, liveTelemetry } = useApp();
   const { openAiPanelWithContext } = useAi();
 
   const [metrics, setMetrics] = useState<any>(null);
@@ -127,7 +127,7 @@ export const OverviewPage: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <MetricCard
           title="Current Total Power"
-          value={metrics?.currentPowerKw ?? 842}
+          value={liveTelemetry?.totalPowerKw ?? metrics?.currentPowerKw ?? 842}
           unit="kW"
           change={metrics?.powerChangePercent ?? -4.2}
           changePeriod="vs yesterday"
@@ -136,7 +136,7 @@ export const OverviewPage: React.FC = () => {
         />
         <MetricCard
           title="PUE (Efficiency)"
-          value={metrics?.pue ?? 1.24}
+          value={liveTelemetry?.pue ?? metrics?.pue ?? 1.24}
           unit="ratio"
           change={isMumbai ? 8.2 : -1.5}
           changePeriod="vs last week"
@@ -145,7 +145,7 @@ export const OverviewPage: React.FC = () => {
         />
         <MetricCard
           title="Cooling Power"
-          value={metrics?.coolingPowerKw ?? 163}
+          value={liveTelemetry?.coolingPowerKw ?? metrics?.coolingPowerKw ?? 163}
           unit="kW"
           change={isMumbai ? 24.5 : 3.8}
           changePeriod="vs historical avg"
@@ -154,7 +154,7 @@ export const OverviewPage: React.FC = () => {
         />
         <MetricCard
           title="IT Load"
-          value={metrics?.itLoadKw ?? 679}
+          value={liveTelemetry?.itLoadKw ?? metrics?.itLoadKw ?? 679}
           unit="kW"
           change={isMumbai ? 12.1 : -2.1}
           changePeriod="vs yesterday"

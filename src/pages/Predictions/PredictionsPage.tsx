@@ -1,12 +1,42 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   TrendingUp, 
-  Sparkles 
+  Sparkles,
+  Activity
 } from 'lucide-react';
+import { 
+  AreaChart, 
+  Area, 
+  XAxis, 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip, 
+  ResponsiveContainer 
+} from 'recharts';
 import { ConfidenceIndicator } from '../../components/common/ConfidenceIndicator';
+import { predictionService } from '../../services/apiServices';
+import { useApp } from '../../contexts/AppContext';
 
 export const PredictionsPage: React.FC = () => {
-  const [selectedHorizon, setSelectedHorizon] = useState<'1h' | '6h' | '24h'>('1h');
+  const { selectedDc } = useApp();
+  const [selectedHorizon, setSelectedHorizon] = useState<'1h' | '6h' | '24h'>('24h');
+  const [forecastData, setForecastData] = useState<any[]>([]);
+
+  useEffect(() => {
+    const fetchForecast = async () => {
+      const data = await predictionService.getPowerForecast(selectedDc.id);
+      
+      // format timestamps
+      const formatted = data.map((d: any) => ({
+        ...d,
+        timeLabel: new Date(d.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      }));
+      
+      setForecastData(formatted);
+    };
+    
+    fetchForecast();
+  }, [selectedDc.id]);
 
   const predictionsList = [
     {
@@ -70,6 +100,136 @@ export const PredictionsPage: React.FC = () => {
               {h} Horizon
             </button>
           ))}
+        </div>
+      </div>
+
+      {/* Forecast Charts Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        {/* Power Forecast */}
+        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl">
+          <div className="flex items-center space-x-2 mb-6">
+            <Activity className="w-5 h-5 text-indigo-500" />
+            <h3 className="font-bold text-slate-900 dark:text-white">Facility Power (Next 24h)</h3>
+          </div>
+          <div className="h-[200px] w-full">
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart data={forecastData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+              <defs>
+                <linearGradient id="colorPredicted" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                  <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                </linearGradient>
+                <linearGradient id="colorBounds" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#64748b" stopOpacity={0.1}/>
+                  <stop offset="95%" stopColor="#64748b" stopOpacity={0}/>
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" opacity={0.2} />
+              <XAxis 
+                dataKey="timeLabel" 
+                axisLine={false}
+                tickLine={false}
+                tick={{ fontSize: 10, fill: '#64748b' }}
+                dy={10}
+              />
+              <YAxis 
+                axisLine={false}
+                tickLine={false}
+                tick={{ fontSize: 10, fill: '#64748b' }}
+                domain={['dataMin - 50', 'dataMax + 50']}
+                dx={-10}
+              />
+              <Tooltip
+                contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px', color: '#f8fafc', fontSize: '12px' }}
+                itemStyle={{ color: '#10b981' }}
+              />
+              <Area 
+                type="monotone" 
+                dataKey="confidenceUpperKw" 
+                stroke="none" 
+                fill="url(#colorBounds)" 
+              />
+              <Area 
+                type="monotone" 
+                dataKey="confidenceLowerKw" 
+                stroke="none" 
+                fill="#ffffff" 
+                fillOpacity={0} // Whiteout the bottom part of the bounds to create a band
+              />
+              <Area 
+                type="monotone" 
+                dataKey="predictedPowerKw" 
+                stroke="#10b981" 
+                strokeWidth={3}
+                fill="url(#colorPredicted)" 
+                activeDot={{ r: 6, fill: '#10b981', stroke: '#fff', strokeWidth: 2 }}
+              />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
+      </div>
+
+      {/* PUE Forecast */}
+      <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl">
+          <div className="flex items-center space-x-2 mb-6">
+            <Activity className="w-5 h-5 text-emerald-500" />
+            <h3 className="font-bold text-slate-900 dark:text-white">PUE Forecast (Next 24h)</h3>
+          </div>
+          <div className="h-[200px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={forecastData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="colorPue" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#10b981" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#10b981" stopOpacity={0}/>
+                  </linearGradient>
+                  <linearGradient id="colorPueBounds" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#64748b" stopOpacity={0.1}/>
+                    <stop offset="95%" stopColor="#64748b" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" opacity={0.2} />
+                <XAxis dataKey="timeLabel" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} domain={['dataMin - 0.1', 'dataMax + 0.1']} dx={-10} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px', color: '#f8fafc', fontSize: '12px' }} />
+                <Area type="monotone" dataKey="pueUpper" stroke="none" fill="url(#colorPueBounds)" />
+                <Area type="monotone" dataKey="pueLower" stroke="none" fill="#ffffff" fillOpacity={0} />
+                <Area type="monotone" dataKey="predictedPue" stroke="#10b981" strokeWidth={3} fill="url(#colorPue)" activeDot={{ r: 6, fill: '#10b981', stroke: '#fff', strokeWidth: 2 }} />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        {/* Thermal Forecast */}
+        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl">
+          <div className="flex items-center space-x-2 mb-6">
+            <Activity className="w-5 h-5 text-rose-500" />
+            <h3 className="font-bold text-slate-900 dark:text-white">Rack R17 Temp (°C)</h3>
+          </div>
+          <div className="h-[200px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={forecastData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="colorTemp" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#f43f5e" stopOpacity={0.3}/>
+                    <stop offset="95%" stopColor="#f43f5e" stopOpacity={0}/>
+                  </linearGradient>
+                  <linearGradient id="colorTempBounds" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#64748b" stopOpacity={0.1}/>
+                    <stop offset="95%" stopColor="#64748b" stopOpacity={0}/>
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" opacity={0.2} />
+                <XAxis dataKey="timeLabel" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#64748b' }} domain={[60, 80]} dx={-10} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: 'none', borderRadius: '8px', color: '#f8fafc', fontSize: '12px' }} />
+                <Area type="monotone" dataKey="tempUpper" stroke="none" fill="url(#colorTempBounds)" />
+                <Area type="monotone" dataKey="tempLower" stroke="none" fill="#ffffff" fillOpacity={0} />
+                <Area type="monotone" dataKey="predictedTemp" stroke="#f43f5e" strokeWidth={3} fill="url(#colorTemp)" activeDot={{ r: 6, fill: '#f43f5e', stroke: '#fff', strokeWidth: 2 }} />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
         </div>
       </div>
 

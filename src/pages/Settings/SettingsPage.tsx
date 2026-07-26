@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { 
   Settings as SettingsIcon, 
   Save, 
@@ -161,6 +162,11 @@ export const SettingsPage: React.FC = () => {
         </div>
 
         <div className="flex items-center space-x-3 relative z-10">
+          <Link to="/presentation" className="flex items-center px-4 py-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold rounded-xl shadow-lg shadow-emerald-900/20 transition-all hover:scale-105 active:scale-95 space-x-2 mr-4">
+            <Sparkles className="w-4 h-4" />
+            <span>Start Pitch Deck</span>
+          </Link>
+
           {/* Tabs */}
           <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex space-x-1 shadow-inner border border-slate-200 dark:border-slate-700/50">
             <button

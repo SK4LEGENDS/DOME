@@ -13,6 +13,8 @@ import { infrastructureService } from '../../services/apiServices';
 import { Rack, Zone } from '../../types';
 import { StatusBadge } from '../../components/common/StatusBadge';
 
+import { InfrastructureMap } from '../../components/layout/InfrastructureMap';
+
 export const InfrastructurePage: React.FC = () => {
   const navigate = useNavigate();
   const { selectedDc } = useApp();
@@ -73,6 +75,9 @@ export const InfrastructurePage: React.FC = () => {
 
   return (
     <div className="space-y-6">
+      {/* 2D Digital Twin Heatmap */}
+      <InfrastructureMap racks={racks} />
+
       {/* Topology Header */}
       <div className={`p-5 rounded-2xl border flex flex-wrap items-center justify-between gap-4 shadow-sm dark:shadow-xl ${
         isMumbai

@@ -24,6 +24,7 @@ import { ModelCenterPage } from './pages/ModelCenter/ModelCenterPage';
 import { ModelDetailPage } from './pages/ModelCenter/ModelDetailPage';
 import { SettingsPage } from './pages/Settings/SettingsPage';
 import { DataTablesPage } from './pages/DataTables/DataTablesPage';
+import { PresentationMode } from './components/presentation/PresentationMode';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -107,29 +108,34 @@ export const App: React.FC = () => {
         <AppProvider>
           <AiProvider>
             <BrowserRouter>
-              <AppShell>
-                <Routes>
-                  <Route path="/" element={<OverviewPage />} />
-                  <Route path="/infrastructure" element={<InfrastructurePage />} />
-                  <Route path="/infrastructure/racks/:rackId" element={<RackDetailPage />} />
-                  <Route path="/tables" element={<DataTablesPage />} />
-                  <Route path="/energy" element={<EnergyAnalyticsPage />} />
-                  <Route path="/thermal" element={<ThermalCoolingPage />} />
-                  <Route path="/workloads" element={<WorkloadsPage />} />
-                  <Route path="/workloads/:jobId" element={<WorkloadDetailPage />} />
-                  <Route path="/predictions" element={<PredictionsPage />} />
-                  <Route path="/optimization" element={<OptimizationPage />} />
-                  <Route path="/anomalies" element={<AnomaliesPage />} />
-                  <Route path="/anomalies/:anomalyId" element={<AnomalyDetailPage />} />
-                  <Route path="/simulation" element={<SimulationPage />} />
-                  <Route path="/sustainability" element={<SustainabilityPage />} />
-                  <Route path="/reports" element={<ReportsPage />} />
-                  <Route path="/models" element={<ModelCenterPage />} />
-                  <Route path="/models/:modelId" element={<ModelDetailPage />} />
-                  <Route path="/settings" element={<SettingsPage />} />
-                  <Route path="*" element={<NotFoundPage />} />
-                </Routes>
-              </AppShell>
+              <Routes>
+                <Route path="/presentation" element={<PresentationMode />} />
+                <Route path="*" element={
+                  <AppShell>
+                    <Routes>
+                      <Route path="/" element={<OverviewPage />} />
+                      <Route path="/infrastructure" element={<InfrastructurePage />} />
+                      <Route path="/infrastructure/racks/:rackId" element={<RackDetailPage />} />
+                      <Route path="/tables" element={<DataTablesPage />} />
+                      <Route path="/energy" element={<EnergyAnalyticsPage />} />
+                      <Route path="/thermal" element={<ThermalCoolingPage />} />
+                      <Route path="/workloads" element={<WorkloadsPage />} />
+                      <Route path="/workloads/:jobId" element={<WorkloadDetailPage />} />
+                      <Route path="/predictions" element={<PredictionsPage />} />
+                      <Route path="/optimization" element={<OptimizationPage />} />
+                      <Route path="/anomalies" element={<AnomaliesPage />} />
+                      <Route path="/anomalies/:anomalyId" element={<AnomalyDetailPage />} />
+                      <Route path="/simulation" element={<SimulationPage />} />
+                      <Route path="/sustainability" element={<SustainabilityPage />} />
+                      <Route path="/reports" element={<ReportsPage />} />
+                      <Route path="/models" element={<ModelCenterPage />} />
+                      <Route path="/models/:modelId" element={<ModelDetailPage />} />
+                      <Route path="/settings" element={<SettingsPage />} />
+                      <Route path="*" element={<NotFoundPage />} />
+                    </Routes>
+                  </AppShell>
+                } />
+              </Routes>
             </BrowserRouter>
           </AiProvider>
         </AppProvider>
