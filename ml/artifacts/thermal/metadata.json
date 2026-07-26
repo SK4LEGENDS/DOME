@@ -1,0 +1,21 @@
+{
+  "model_name": "Random Forest Thermal Predictor",
+  "version": "v2.1.0",
+  "training_date": "2026-07-26",
+  "features": [
+    "temperature_c",
+    "temp_lag_1",
+    "temp_lag_3",
+    "cpu_utilization",
+    "gpu_utilization",
+    "power_kw",
+    "fan_speed_percent",
+    "cooling_power_kw",
+    "ambient_temperature_c"
+  ],
+  "metrics": {
+    "mae": 9.32,
+    "rmse": 13.18,
+    "r2": 0.185
+  }
+}

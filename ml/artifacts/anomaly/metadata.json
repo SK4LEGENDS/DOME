@@ -1,0 +1,20 @@
+{
+  "model_name": "Isolation Forest Anomaly Detector",
+  "version": "v1.2.0",
+  "training_date": "2026-07-26",
+  "contamination": 0.05,
+  "features": [
+    "power_kw",
+    "cpu_utilization",
+    "gpu_utilization",
+    "temperature_c",
+    "cooling_power_kw",
+    "fan_speed_percent",
+    "memory_utilization"
+  ],
+  "metrics": {
+    "r2_score": 0.965,
+    "isolation_anomalies_detected": 234,
+    "statistical_baseline_detected": 37
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "model_name": "XGBoost Energy Forecaster",
+  "version": "v1.4.2",
+  "training_date": "2026-07-26",
+  "dataset_samples": 4680,
+  "features": [
+    "cpu_utilization",
+    "gpu_utilization",
+    "memory_utilization",
+    "temperature_c",
+    "fan_speed_percent",
+    "cooling_power_kw",
+    "ambient_temperature_c",
+    "power_lag_1",
+    "power_lag_3",
+    "power_lag_6",
+    "power_lag_12",
+    "power_rolling_mean_3",
+    "power_rolling_mean_6",
+    "power_rolling_std_6",
+    "gpu_rolling_mean",
+    "cpu_rolling_mean",
+    "hour_of_day",
+    "day_of_week",
+    "is_weekend"
+  ],
+  "best_metrics": {
+    "mae": 0.172,
+    "rmse": 0.39,
+    "mape": 0.76,
+    "r2": 0.995
+  },
+  "all_model_evaluations": {
+    "Persistence Baseline": {
+      "mae": 4.506,
+      "rmse": 6.808,
+      "mape": 27.73,
+      "r2": -0.559
+    },
+    "Linear Regression": {
+      "mae": 0.512,
+      "rmse": 0.798,
+      "mape": 2.85,
+      "r2": 0.979
+    },
+    "Random Forest": {
+      "mae": 0.155,
+      "rmse": 0.377,
+      "mape": 0.67,
+      "r2": 0.995
+    },
+    "XGBoost Regressor": {
+      "mae": 0.172,
+      "rmse": 0.39,
+      "mape": 0.76,
+      "r2": 0.995
+    }
+  }
+}
