@@ -48,7 +48,7 @@ export const MlDqnWhatSlide: React.FC = () => {
           </div>
 
           <p className="text-slate-300 text-sm leading-relaxed font-normal">
-            Deep Q-Network (DQN) combines deep neural networks with Q-learning. In DOME, the DQN agent observes data center thermal state S, selects cooling action A (chiller setpoint & fan speed), and receives reward R = -PUE - Penalty(Thermal_SLA).
+            Deep Q-Network (DQN) combines deep neural networks with Q-learning. In DOME, the DQN policy is <strong>trained strictly within the Digital Twin simulation environment</strong> (never directly on live hardware), observing thermal state S, selecting cooling action A, and maximizing reward R = -PUE - Penalty(Thermal_SLA).
           </p>
 
           <div className="grid grid-cols-2 gap-4 pt-2 border-t border-slate-800/80">

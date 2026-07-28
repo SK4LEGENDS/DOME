@@ -7,6 +7,7 @@ import { TitleSlide } from './slides/TitleSlide';
 import { ProjectFeaturesSlide } from './slides/ProjectFeaturesSlide';
 import { TechStackSlide } from './slides/TechStackSlide';
 import { ArchitectureSlide } from './slides/ArchitectureSlide';
+import { DecisionIntelligenceSlide } from './slides/DecisionIntelligenceSlide';
 import { ThermalSlide } from './slides/ThermalSlide';
 import { MlXgbWhatSlide } from './slides/MlXgbWhatSlide';
 import { MlXgbHowSlide } from './slides/MlXgbHowSlide';
@@ -30,6 +31,7 @@ export const PresentationMode: React.FC = () => {
     <ProjectFeaturesSlide key="features" />,
     <TechStackSlide key="techstack" />,
     <ArchitectureSlide key="architecture" />,
+    <DecisionIntelligenceSlide key="decisionintelligence" />,
     <ThermalSlide key="thermal" />,
     <MlXgbWhatSlide key="xgbwhat" />,
     <MlXgbHowSlide key="xgbhow" />,

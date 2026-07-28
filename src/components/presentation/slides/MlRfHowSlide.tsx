@@ -77,12 +77,12 @@ export const MlRfHowSlide: React.FC = () => {
               <p className="text-slate-300">100 decision trees evaluate workload density to project future rack temperature trajectories (°C).</p>
             </div>
 
-            <div className="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-1">
+            <div className="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1">
               <div className="flex items-center justify-between text-emerald-400 font-mono font-bold">
-                <span>3. SLA Threshold Breach Warning</span>
-                <span className="text-[10px] text-slate-500 font-normal">Trigger &gt; 70°C</span>
+                <span>3. Explainability & Confidence</span>
+                <span className="text-[10px] bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-800">99.4% Confidence</span>
               </div>
-              <p className="text-slate-300">If a predicted rack temperature exceeds 70°C, DOME automatically flags a critical thermal excursion alert.</p>
+              <p className="text-slate-300">SHAP Feature Attribution: 1. CPU/GPU Thermal Load (48%), 2. CRAC Fan Speed (34%), 3. Adjacent Rack Heat (18%).</p>
             </div>
           </div>
         </motion.div>

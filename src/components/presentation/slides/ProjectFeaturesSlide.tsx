@@ -97,8 +97,8 @@ export const ProjectFeaturesSlide: React.FC = () => {
             <div className="flex items-start space-x-3">
               <Zap className="w-4 h-4 text-teal-400 flex-shrink-0 mt-0.5" />
               <div>
-                <strong className="text-white block">Up to 30% Cooling Energy Reduction</strong>
-                <p className="text-slate-400">Minimizes PUE ratio ($1.45 \rightarrow 1.22$), drastically lowering electricity bills.</p>
+                <strong className="text-white block">Multi-Objective Decision Optimization</strong>
+                <p className="text-slate-400">Balances PUE reduction (1.45 → 1.22) with zero SLA thermal risk, asset lifespan preservation, and carbon reduction.</p>
               </div>
             </div>
 

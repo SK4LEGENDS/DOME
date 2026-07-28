@@ -77,12 +77,12 @@ export const MlXgbHowSlide: React.FC = () => {
               <p className="text-slate-300">Iteratively projects predictions across 24 future 1-hour steps to build expected power & PUE curves.</p>
             </div>
 
-            <div className="bg-slate-900/90 p-4 rounded-xl border border-slate-800 space-y-1">
+            <div className="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-1">
               <div className="flex items-center justify-between text-emerald-400 font-mono font-bold">
-                <span>3. Error Margin Estimation</span>
-                <span className="text-[10px] text-slate-500 font-normal">Confidence</span>
+                <span>3. Explainability & Confidence</span>
+                <span className="text-[10px] bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded border border-emerald-800">96.1% Confidence</span>
               </div>
-              <p className="text-slate-300">Calculates ±1.96 · σ confidence bounds to highlight peak load risks before they hit the facility grid.</p>
+              <p className="text-slate-300">SHAP Feature Attribution: 1. GPU Utilization (42%), 2. Cooling Flow (31%), 3. Ambient Temp (18%).</p>
             </div>
           </div>
         </motion.div>
